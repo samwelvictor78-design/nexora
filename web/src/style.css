@@ -2,40 +2,53 @@
 
 :root {
   font-family: 'Inter', sans-serif;
-  color: #f8faff;
+  color: #f5f7ff;
   background: #080b16;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   --bg: #080b16;
   --panel: #11172a;
-  --purple: #8157ff;
+  --panel-light: #191f38;
+  --purple: #8657ff;
   --cyan: #35d6e8;
-  --muted: #a3acc4;
+  --muted: #a6aec5;
+  --border: rgba(160, 145, 255, 0.18);
 }
 
 * {
-  margin: 0;
-  padding: 0;
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
+  margin: 0;
   min-width: 320px;
   min-height: 100vh;
   background:
-    radial-gradient(ellipse at 15% 10%, #35216b55, transparent 40%),
-    radial-gradient(ellipse at 90% 80%, #064c6350, transparent 35%),
+    radial-gradient(ellipse at 12% 8%, rgba(91, 48, 180, 0.17), transparent 38%),
+    radial-gradient(ellipse at 90% 85%, rgba(0, 160, 190, 0.10), transparent 35%),
     var(--bg);
-  color: #f8faff;
+  color: #f5f7ff;
+  font-family: 'Inter', sans-serif;
 }
 
-button, input, textarea {
+button,
+input,
+textarea,
+select {
   font: inherit;
 }
 
 button {
   cursor: pointer;
-  transition: .3s ease;
+  transition: transform .25s ease, box-shadow .25s ease, opacity .25s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
 }
 
 a {
@@ -43,34 +56,16 @@ a {
   text-decoration: none;
 }
 
-#root {
-  min-height: 100vh;
+img {
+  max-width: 100%;
 }
 
-header, nav {
-  background: rgba(12, 16, 33, .88);
-  border-bottom: 1px solid rgba(129, 87, 255, .2);
-  backdrop-filter: blur(20px);
-}
+/* Typography */
 
-main {
-  width: min(1200px, 92%);
-  margin: auto;
-  padding: 40px 0;
-}
-
-h1, h2, h3 {
-  letter-spacing: -1px;
+h1, h2, h3, h4 {
+  color: #fff;
   font-weight: 800;
-}
-
-h1 {
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  line-height: 1.1;
-}
-
-h2 {
-  font-size: 2rem;
+  letter-spacing: -0.6px;
 }
 
 p {
@@ -78,92 +73,55 @@ p {
   line-height: 1.7;
 }
 
-button, .button {
-  border: none;
+/* Navigation */
+
+nav,
+header {
+  border-color: var(--border);
+}
+
+nav a,
+header a {
+  transition: color .2s ease;
+}
+
+nav a:hover,
+header a:hover {
+  color: var(--cyan);
+}
+
+/* Buttons */
+
+button,
+.button {
   border-radius: 12px;
-  padding: 13px 22px;
+}
+
+button[type="submit"],
+.primary-button,
+.btn-primary {
   background: linear-gradient(135deg, var(--purple), #5730c9);
-  color: white;
-  font-weight: 700;
-  box-shadow: 0 5px 25px #8157ff35;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 5px 24px rgba(129, 87, 255, .2);
 }
 
-button:hover, .button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 35px #8157ff70;
+button[type="submit"]:hover,
+.primary-button:hover,
+.btn-primary:hover {
+  box-shadow: 0 8px 30px rgba(129, 87, 255, .4);
 }
 
-input, textarea {
-  width: 100%;
-  padding: 14px 16px;
-  color: white;
+/* Form fields */
+
+input,
+textarea,
+select {
+  color: #fff;
   background: #11172a;
   border: 1px solid #303653;
-  border-radius: 12px;
+  border-radius: 10px;
   outline: none;
-  margin: 8px 0 16px;
 }
 
-input:focus, textarea:focus {
-  border-color: var(--cyan);
-  box-shadow: 0 0 15px #35d6e833;
-}
-
-.card, section, article {
-  border: 1px solid rgba(160, 145, 255, .15);
-  border-radius: 20px;
-}
-
-.card {
-  padding: 24px;
-  background: linear-gradient(145deg, #17152b, #101729);
-  box-shadow: 0 15px 45px #00000035;
-  transition: .3s ease;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  border-color: #8157ff80;
-  box-shadow: 0 15px 45px #8157ff20;
-}
-
-.highlight {
-  background: linear-gradient(100deg, #a58aff, #35d6e8);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(var(--purple), var(--cyan));
-  border-radius: 20px;
-}
-
-@keyframes glow {
-  0%, 100% { box-shadow: 0 0 15px #8157ff30; }
-  50% { box-shadow: 0 0 35px #8157ff75; }
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-
-@media(max-width: 768px) {
-  main {
-    width: 94%;
-    padding: 24px 0;
-  }
-
-  h1 {
-    font-size: 2.5rem;
-  }
-
-  .card {
-    padding: 18px;
-  }
-}
+input:focus
